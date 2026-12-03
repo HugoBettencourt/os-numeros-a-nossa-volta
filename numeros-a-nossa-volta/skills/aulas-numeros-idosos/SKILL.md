@@ -27,6 +27,12 @@ Preparar aulas práticas e participativas sobre os números presentes no quotidi
 5. Para interação com rato, usar os controlos Reveal.js e verificar que nenhum elemento essencial depende de hover. Usar `fragment` apenas quando a revelação gradual ajuda a discussão; garantir que todo o conteúdo aparece no PDF.
 6. Guardar cada aula como HTML autónomo na pasta `aulas/` da raiz do repositório. Usar sempre o nome `aulaXX.html`, em que `XX` é o número da aula com pelo menos dois algarismos: `aulas/aula01.html`, `aulas/aula02.html`, `aulas/aula11.html` (e `aulas/aula100.html` a partir da centésima aula). Confirmar o número da aula e verificar se o ficheiro já existe antes de o criar ou substituir. Manter caminhos relativos ou URLs públicos para recursos necessários ao alojamento estático; não depender de ficheiros locais da máquina do professor.
 
+## Formato editável dos ficheiros
+
+1. Escrever o HTML de forma human-readable: indentação consistente, linhas separadas para os elementos e secções, e conteúdo de cada slide fácil de localizar e editar.
+2. Não minificar HTML, CSS ou JavaScript. Manter estilos e scripts em blocos legíveis, com quebras de linha e indentação.
+3. Ao formatar um ficheiro existente, preservar o conteúdo, a ordem dos slides e o comportamento; evitar formatadores que alterem ou descartem elementos HTML5.
+
 ## Verificação e entrega
 
 1. Abrir o HTML num navegador e percorrer todos os slides com o rato. Confirmar texto, acentos, numeração, legibilidade, ausência de conteúdo cortado e funcionamento em ecrã 4:3.
