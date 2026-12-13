@@ -1,0 +1,3461 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+
+<title>Aula 08 — Cada número no seu lugar</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ==========================================================
+     REVEAL.JS
+     ========================================================== -->
+
+<link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css"
+>
+
+<!-- ==========================================================
+     FONTE OFICIAL DA DISCIPLINA
+     ========================================================== -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap"
+    rel="stylesheet"
+>
+
+
+<style>
+
+/* ============================================================
+   ============================================================
+   OS NÚMEROS À NOSSA VOLTA
+   TEMPLATE OFICIAL — TEMA TEAL
+   ============================================================
+   ============================================================ */
+
+
+/* ============================================================
+   1. IDENTIDADE VISUAL
+   ============================================================ */
+
+:root {
+
+    /* TEAL */
+
+    --teal-950: #042F2E;
+    --teal-900: #134E4A;
+    --teal-800: #115E59;
+    --teal-700: #0F766E;
+    --teal-600: #0D9488;
+    --teal-500: #14B8A6;
+    --teal-400: #2DD4BF;
+    --teal-300: #5EEAD4;
+    --teal-200: #99F6E4;
+    --teal-100: #CCFBF1;
+    --teal-50:  #F0FDFA;
+
+
+    /* CORES SECUNDÁRIAS */
+
+    --yellow: #F6D365;
+    --yellow-light: #FFF7D6;
+
+    --coral: #F7836D;
+    --coral-light: #FFF0ED;
+
+
+    /* TEXTO */
+
+    --ink: #102A27;
+    --white: #FFFFFF;
+
+
+    /* DIMENSÕES */
+
+    --slide-padding-x: 70px;
+
+    --top-label-y: 30px;
+
+    --slide-number-right: 42px;
+    --slide-number-bottom: 32px;
+
+}
+
+
+/* ============================================================
+   2. BASE
+   ============================================================ */
+
+html,
+body {
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+
+    background: var(--teal-800);
+
+}
+
+
+/* ============================================================
+   3. FONTE
+   ============================================================ */
+
+/*
+   REGRA IMPORTANTE:
+
+   Toda a apresentação usa Atkinson Hyperlegible.
+
+   Não definir outras font-family dentro dos slides.
+*/
+
+.reveal,
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4,
+.reveal p,
+.reveal div,
+.reveal span,
+.reveal strong {
+
+    font-family:
+        "Atkinson Hyperlegible",
+        Arial,
+        sans-serif;
+
+}
+
+
+.reveal {
+
+    font-size: 36px;
+
+    color: var(--ink);
+
+}
+
+
+.reveal .slides {
+
+    text-align: left;
+
+}
+
+
+/* ============================================================
+   4. SLIDE BASE — 4:3
+   ============================================================ */
+
+/*
+   Cada slide tem SEMPRE exatamente a mesma área.
+
+   Reveal:
+   1024 × 768
+
+   Isto corresponde a 4:3.
+*/
+
+.reveal .slides section {
+
+    box-sizing: border-box;
+
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+
+    padding:
+        58px
+        var(--slide-padding-x)
+        68px;
+
+    overflow: hidden;
+
+
+    /* FUNDO CLARO */
+
+    background-color: var(--teal-50);
+
+    background-image:
+
+        radial-gradient(
+            circle at 94% 8%,
+            rgba(45,212,191,.16) 0 90px,
+            transparent 91px
+        );
+
+}
+
+
+/* ============================================================
+   5. SLIDE ESCURO
+   ============================================================ */
+
+.reveal .slides section.dark-slide {
+
+    background-color: var(--teal-800);
+
+    background-image:
+
+        radial-gradient(
+            circle at 92% 10%,
+            rgba(94,234,212,.15) 0 125px,
+            transparent 126px
+        ),
+
+        radial-gradient(
+            circle at 5% 95%,
+            rgba(45,212,191,.11) 0 160px,
+            transparent 161px
+        );
+
+    color: white;
+
+}
+
+
+.dark-slide h1,
+.dark-slide h2,
+.dark-slide h3,
+.dark-slide p {
+
+    color: white;
+
+}
+
+
+.dark-slide .top-label {
+
+    color: var(--teal-200);
+
+}
+
+
+/* ============================================================
+   6. TIPOGRAFIA
+   ============================================================ */
+
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+
+    margin: 0;
+
+    text-transform: none;
+
+    letter-spacing: -0.025em;
+
+    font-weight: 700;
+
+    color: var(--ink);
+
+}
+
+
+.reveal h1 {
+
+    font-size: 2.15em;
+
+    line-height: 1.12;
+
+}
+
+
+.reveal h2 {
+
+    font-size: 1.62em;
+
+    line-height: 1.15;
+
+}
+
+
+.reveal h3 {
+
+    font-size: 1.02em;
+
+    line-height: 1.20;
+
+}
+
+
+.reveal p {
+
+    font-size: .95em;
+
+    line-height: 1.30;
+
+}
+
+
+/* ============================================================
+   7. CORES DE TEXTO
+   ============================================================ */
+
+.teal-text {
+
+    color: var(--teal-600);
+
+}
+
+
+.light-teal-text {
+
+    color: var(--teal-300);
+
+}
+
+
+.yellow-text {
+
+    color: var(--yellow);
+
+}
+
+
+.coral-text {
+
+    color: var(--coral);
+
+}
+
+
+.white-text {
+
+    color: white !important;
+
+}
+
+
+/* ============================================================
+   8. ETIQUETA SUPERIOR
+   ============================================================ */
+
+/*
+   Exemplo:
+
+   DINÂMICA DE GRUPO
+   PARA COMEÇAR A CONVERSA
+   QUIZ NUMÉRICO
+*/
+
+.top-label {
+
+    position: absolute;
+
+    top: var(--top-label-y);
+
+    left: var(--slide-padding-x);
+
+    margin: 0;
+
+    font-size: 18px;
+
+    line-height: 1;
+
+    font-weight: 700;
+
+    letter-spacing: .02em;
+
+    color: var(--teal-700);
+
+    z-index: 10;
+
+}
+
+
+/* ============================================================
+   9. NÚMERO DO SLIDE
+   ============================================================ */
+
+/*
+   IMPORTANTE:
+
+   Todos os slides devem conter manualmente:
+
+   <div class="slide-number">01</div>
+
+   Nos slides claros:
+   teal escuro.
+
+   Nos slides escuros:
+   teal claro.
+*/
+
+.reveal .slides section .slide-number {
+
+    position: absolute !important;
+
+    right: var(--slide-number-right) !important;
+    bottom: var(--slide-number-bottom) !important;
+
+    top: auto !important;
+    left: auto !important;
+
+    width: auto !important;
+    height: auto !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: transparent !important;
+
+    border: none !important;
+
+    font-family:
+        "Atkinson Hyperlegible",
+        Arial,
+        sans-serif !important;
+
+    font-size: 20px !important;
+
+    font-weight: 700 !important;
+
+    line-height: 1 !important;
+
+    color: var(--teal-700) !important;
+
+    opacity: 1 !important;
+
+    transform: none !important;
+
+    writing-mode: horizontal-tb !important;
+
+    z-index: 9999 !important;
+
+    pointer-events: none;
+
+}
+
+
+.reveal .slides section.dark-slide .slide-number,
+.reveal .slides section.cover .slide-number {
+
+    color: var(--teal-200) !important;
+
+}
+
+
+/* ============================================================
+   10. ÁREA SEGURA
+   ============================================================ */
+
+/*
+   Colocar o conteúdo principal dentro de:
+
+   <div class="slide-content">
+       ...
+   </div>
+
+   Isto ajuda a impedir que conteúdo saia do slide.
+*/
+
+.slide-content {
+
+    position: absolute;
+
+    top: 78px;
+    left: var(--slide-padding-x);
+    right: var(--slide-padding-x);
+    bottom: 68px;
+
+    box-sizing: border-box;
+
+    overflow: hidden;
+
+}
+
+
+/* ============================================================
+   11. ALINHAMENTO
+   ============================================================ */
+
+.middle {
+
+    display: flex !important;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+}
+
+
+.center {
+
+    text-align: center;
+
+}
+
+
+/* ============================================================
+   12. GRIDS
+   ============================================================ */
+
+.grid-2 {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0,1fr));
+
+    gap: 22px;
+
+}
+
+
+.grid-3 {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0,1fr));
+
+    gap: 20px;
+
+}
+
+
+.grid-4 {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0,1fr));
+
+    gap: 18px;
+
+}
+
+
+/* ============================================================
+   13. CARTÕES
+   ============================================================ */
+
+.card {
+
+    box-sizing: border-box;
+
+    padding: 26px;
+
+    background: white;
+
+    border:
+        3px solid
+        var(--teal-200);
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 7px 0
+        rgba(15,118,110,.06);
+
+}
+
+
+.card.light {
+
+    background:
+        var(--teal-100);
+
+    border-color:
+        var(--teal-300);
+
+}
+
+
+.card.medium {
+
+    background:
+        var(--teal-500);
+
+    border-color:
+        var(--teal-600);
+
+    color: white;
+
+}
+
+
+.card.teal {
+
+    background:
+        var(--teal-700);
+
+    border-color:
+        var(--teal-800);
+
+    color: white;
+
+}
+
+
+.card.dark {
+
+    background:
+        var(--teal-900);
+
+    border-color:
+        var(--teal-950);
+
+    color: white;
+
+}
+
+
+.card.yellow {
+
+    background:
+        var(--yellow-light);
+
+    border-color:
+        var(--yellow);
+
+}
+
+
+.card.coral {
+
+    background:
+        var(--coral-light);
+
+    border-color:
+        var(--coral);
+
+}
+
+
+.card h3 {
+
+    margin-bottom: 12px;
+
+}
+
+
+.card p {
+
+    margin: 0;
+
+}
+
+
+/* ============================================================
+   14. ELEMENTOS REUTILIZÁVEIS
+   ============================================================ */
+
+.kicker {
+
+    display: inline-block;
+
+    margin-bottom: 18px;
+
+    font-size: .55em;
+
+    font-weight: 700;
+
+    letter-spacing: .05em;
+
+    color: var(--teal-700);
+
+}
+
+
+.icon {
+
+    font-size: 1.8em;
+
+    line-height: 1;
+
+    margin-bottom: 12px;
+
+}
+
+
+.big-question {
+
+    font-size: 1.65em !important;
+
+    line-height: 1.18 !important;
+
+    font-weight: 700;
+
+}
+
+
+.huge {
+
+    font-size: 4.1em;
+
+    line-height: 1;
+
+    font-weight: 700;
+
+}
+
+
+/* ============================================================
+   15. CAPA
+   ============================================================ */
+
+.reveal .slides section.cover {
+
+    background-color:
+        var(--teal-900);
+
+    background-image:
+
+        radial-gradient(
+            circle at 89% 14%,
+            rgba(94,234,212,.16) 0 145px,
+            transparent 146px
+        ),
+
+        radial-gradient(
+            circle at 7% 96%,
+            rgba(45,212,191,.13) 0 175px,
+            transparent 176px
+        );
+
+    color: white;
+
+}
+
+
+.cover .course {
+
+    display: inline-block;
+
+    padding: 10px 24px;
+
+    margin-bottom: 40px;
+
+    background:
+        var(--teal-500);
+
+    color:
+        var(--teal-950);
+
+    border-radius: 999px;
+
+    font-size: .55em;
+
+    font-weight: 700;
+
+}
+
+
+.cover h1 {
+
+    max-width: 800px;
+
+    color: white;
+
+    font-size: 2.25em;
+
+    line-height: 1.12;
+
+}
+
+
+.cover h1 span {
+
+    color:
+        var(--teal-300);
+
+}
+
+
+.cover .subtitle {
+
+    max-width: 760px;
+
+    margin-top: 26px;
+
+    color:
+        var(--teal-100);
+
+    font-size: .84em;
+
+    line-height: 1.30;
+
+}
+
+
+.cover .teacher {
+
+    position: absolute;
+
+    left: var(--slide-padding-x);
+
+    bottom: var(--slide-number-bottom);
+
+    margin: 0;
+
+    font-size: 20px;
+
+    font-weight: 400;
+
+    line-height: 1;
+
+    color:
+        var(--teal-200);
+
+}
+
+
+/* ============================================================
+   16. CAIXA DE DESTAQUE
+   ============================================================ */
+
+.highlight-box {
+
+    margin-top: 34px;
+
+    padding: 30px 38px;
+
+    background:
+        var(--teal-700);
+
+    border-radius: 25px;
+
+    color: white;
+
+    font-size: .90em;
+
+    line-height: 1.30;
+
+}
+
+
+/* ============================================================
+   17. BARÓMETRO 0–10
+   ============================================================ */
+
+.barometer {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 22px;
+
+    margin: 38px 0;
+
+}
+
+
+.barometer-face {
+
+    font-size: 1.8em;
+
+}
+
+
+.barometer-line {
+
+    position: relative;
+
+    flex: 1;
+
+    height: 50px;
+
+    border-radius: 999px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            var(--coral) 0%,
+            var(--yellow) 48%,
+            var(--teal-500) 100%
+        );
+
+}
+
+
+.barometer-line::before {
+
+    content: "0";
+
+    position: absolute;
+
+    left: 3px;
+    top: 58px;
+
+    font-size: .6em;
+
+    font-weight: 700;
+
+}
+
+
+.barometer-line::after {
+
+    content: "10";
+
+    position: absolute;
+
+    right: 0;
+    top: 58px;
+
+    font-size: .6em;
+
+    font-weight: 700;
+
+}
+
+
+/* ============================================================
+   18. QUIZ A / B
+   ============================================================ */
+
+.quiz-badge {
+
+    width: 62px;
+    height: 62px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 14px;
+
+    border-radius: 50%;
+
+    background:
+        var(--teal-500);
+
+    color: white;
+
+    font-size: 1em;
+
+    font-weight: 700;
+
+}
+
+
+.quiz-question {
+
+    max-width: 900px;
+
+    margin:
+        5px 0 30px;
+
+    font-size: 1.38em;
+
+    line-height: 1.18;
+
+    font-weight: 700;
+
+}
+
+
+.answers.ab {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 28px;
+
+}
+
+
+.answers.ab .answer {
+
+    box-sizing: border-box;
+
+    min-height: 145px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 22px;
+
+    background: white;
+
+    border:
+        4px solid
+        var(--teal-300);
+
+    border-radius: 24px;
+
+    text-align: center;
+
+    font-size: .95em;
+
+    font-weight: 700;
+
+}
+
+
+.answer-letter {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    color:
+        var(--teal-600);
+
+    font-size: 1.65em;
+
+    line-height: 1;
+
+    font-weight: 700;
+
+}
+
+
+.reveal-box {
+
+    margin-top: 25px;
+
+    padding: 20px 26px;
+
+    background:
+        var(--teal-700);
+
+    border-radius: 18px;
+
+    color: white;
+
+    font-size: .68em;
+
+    line-height: 1.25;
+
+}
+
+
+/* ============================================================
+   19. EXPORTAR PDF
+   ============================================================ */
+
+.pdf-export {
+
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 10000;
+
+    padding: 10px 18px;
+
+    background: var(--teal-700);
+    border-radius: 999px;
+
+    color: white !important;
+    font-family: "Atkinson Hyperlegible", Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+
+}
+
+
+/*
+   No modo PDF, o Reveal.js coloca cada section dentro de uma
+   .pdf-page. Mantemos a área original de cada slide e o seu padding.
+*/
+html.reveal-print .reveal .slides .pdf-page > section {
+
+    width: 1024px !important;
+    height: 768px !important;
+    min-height: 768px !important;
+
+    padding: 58px var(--slide-padding-x) 68px !important;
+    overflow: hidden !important;
+
+}
+
+
+/* ============================================================
+   20. PDF
+   ============================================================ */
+
+@media print {
+
+    @page {
+
+        size: landscape;
+        margin: 0;
+
+    }
+
+    * {
+
+        -webkit-print-color-adjust:
+            exact !important;
+
+        print-color-adjust:
+            exact !important;
+
+    }
+
+
+    /*
+       No PDF mostramos todos os fragments.
+    */
+
+    .fragment {
+
+        opacity: 1 !important;
+
+        visibility: visible !important;
+
+    }
+
+
+    .fragment.visible {
+
+        opacity: 1 !important;
+
+    }
+
+
+    .slide-number {
+
+        opacity: 1 !important;
+
+    }
+
+
+    .pdf-export {
+
+        display: none !important;
+
+    }
+
+}
+
+
+/* Estrutura da aula */
+.objective {
+    margin-top: 26px;
+    padding: 22px 28px;
+    border-radius: 22px;
+    background: var(--teal-700);
+    color: white;
+    font-size: .82em;
+    line-height: 1.3;
+}
+
+.timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.time {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 62px;
+    padding: 12px;
+    background: white;
+    border-radius: 18px;
+    border-top: 9px solid var(--teal-500);
+    color: var(--teal-700);
+    font-size: .66em;
+    font-weight: 700;
+    text-align: center;
+}
+
+.lesson-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.lesson-links a {
+    padding: 8px 14px;
+    border: 2px solid var(--teal-200);
+    border-radius: 12px;
+    color: var(--teal-100);
+    font-size: .62em;
+    font-weight: 700;
+}
+
+/* Grelhas de Kakuro, Shikaku e sudoku */
+.lesson-split {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 38px;
+    margin-top: 24px;
+}
+
+.puzzle-note {
+    margin: 16px 0 0;
+}
+
+.puzzle-figure {
+    margin: 15px 0 0;
+}
+
+.puzzle-figure figcaption {
+    margin-top: 12px;
+    text-align: center;
+    font-size: .67em;
+}
+
+.puzzle-board {
+    --cell: 56px;
+    width: auto;
+    margin: 0 auto;
+    border-collapse: collapse;
+    border-spacing: 0;
+    color: var(--ink);
+}
+
+.puzzle-board td {
+    position: relative;
+    box-sizing: border-box;
+    width: var(--cell);
+    height: var(--cell);
+    padding: 0;
+    border: 1.5px solid var(--ink);
+    background-color: var(--white);
+    text-align: center;
+    vertical-align: middle;
+    font-size: calc(var(--cell) * .64);
+    line-height: 1;
+    font-weight: 700;
+}
+
+.lesson-puzzle-image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 430px;
+    margin: 12px auto 0;
+    object-fit: contain;
+}
+
+.shikaku-board {
+    --cell: 78px;
+}
+
+.sudoku-board {
+    --cell: 44px;
+}
+
+.puzzle-board .coordinate-corner {
+    width: auto;
+    height: auto;
+    border: 0;
+    background: transparent;
+}
+
+.sudoku-board th {
+    min-width: 20px;
+    padding: 0;
+    border: 0;
+    color: var(--teal-900);
+    text-align: center;
+    vertical-align: middle;
+    font-weight: 700;
+    font-size: .46em;
+    line-height: 1.25;
+}
+
+.puzzle-board .edge-top { border-top-width: 3px; }
+.puzzle-board .edge-right { border-right-width: 3px; }
+.puzzle-board .edge-bottom { border-bottom-width: 3px; }
+.puzzle-board .edge-left { border-left-width: 3px; }
+
+.puzzle-board .focus-cell {
+    background-color: var(--teal-100);
+    box-shadow: inset 0 0 0 2px var(--teal-700);
+}
+
+
+.puzzle-board .filled-cell {
+    color: var(--teal-800);
+}
+
+.lesson-note {
+    font-size: .74em !important;
+}
+
+.lesson-examples {
+    margin-top: 25px;
+}
+
+.lesson-examples p:last-child {
+    margin-bottom: 0;
+}
+
+@media print {
+    .lesson-links a {
+        text-decoration: none;
+    }
+}
+
+
+/* Dedução projetada na grelha do sudoku */
+.sudoku-demonstration {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+    margin-top: 20px;
+}
+
+.sudoku-teaching {
+    --cell: 43px;
+}
+
+.sudoku-column {
+    --cell: 43px;
+}
+
+.sudoku-column td {
+    width: 110px;
+}
+
+.reveal .sudoku-demonstration p {
+    margin: 0 0 16px;
+    font-size: .73em;
+    line-height: 1.3;
+}
+
+.reveal .sudoku-demonstration .sudoku-takeaway {
+    padding: 10px 14px;
+    border-left: 4px solid var(--teal-700);
+    background-color: var(--teal-100);
+}
+
+.puzzle-board .sudoku-zone {
+    background-color: var(--teal-50);
+}
+
+.puzzle-board .sudoku-line {
+    background-color: var(--yellow-light);
+}
+
+.puzzle-board .sudoku-source {
+    box-shadow: inset 0 0 0 2px var(--teal-700);
+}
+
+.puzzle-board .focus-cell {
+    background-color: var(--teal-100);
+}
+
+.sudoku-pencil,
+.sudoku-excluded {
+    display: inline-block;
+    font-size: .66em;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.sudoku-excluded {
+    color: var(--teal-800);
+}
+
+.sudoku-placement {
+    color: var(--teal-700);
+}
+
+.reveal .slides .fragment.sudoku-cancel {
+    opacity: 1;
+    visibility: visible;
+}
+
+.reveal .slides .sudoku-cancel.visible,
+html.reveal-print .reveal .slides .sudoku-cancel {
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+}
+
+@media print {
+    .reveal .slides .sudoku-cancel {
+        text-decoration: line-through;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="reveal">
+
+<div class="slides">
+
+<section class="cover">
+    <div class="course">OS NÚMEROS À NOSSA VOLTA · AULA 08</div>
+    <h1>Cada número<br><span>no seu lugar</span></h1>
+    <p class="subtitle">Shikaku, Kakuro e novas estratégias de sudoku.</p>
+    <div class="teacher">Professor Hugo Bettencourt</div>
+    <div class="slide-number">01</div>
+</section>
+
+<section>
+    <div class="top-label">OBJETIVO</div>
+    <div class="slide-content">
+        <div class="kicker">HOJE VAMOS</div>
+        <h1>Cada jogada<br>
+            <span class="teal-text">tem uma razão.</span>
+        </h1>
+        <div class="objective fragment fade-up" data-fragment-index="0">
+            Cruzar pistas, eliminar possibilidades e explicar o que torna uma jogada certa.
+        </div>
+        <div class="timeline fragment fade-up" data-fragment-index="1">
+            <div class="time">Conversa inicial</div>
+            <div class="time">Puzzle 1?</div>
+            <div class="time">Puzzle 2?</div>
+            <div class="time">Sudoku</div>
+        </div>
+    </div>
+    <div class="slide-number">02</div>
+    <aside class="notes">
+        60 minutos. Conversa inicial 5 min, Shikaku 10 min, Kakuro 12 min, sudoku 30 min e fecho 3 min.
+    </aside>
+</section>
+
+<section>
+    <div class="top-label">PARA COMEÇAR</div>
+    <div class="slide-content">
+        <h2>Quando fica preso num jogo de papel e lápis, o que costuma fazer a seguir?</h2>
+        <p class="puzzle-note">Já lhe aconteceu alguém reparar numa pista que lhe tinha escapado?</p>
+    </div>
+    <div class="slide-number">03</div>
+    <aside class="notes">
+        Ouvir duas ou três respostas. Na aula 04, cada jogada era acompanhada de uma explicação. Recuperar esse hábito.
+    </aside>
+</section>
+
+<section>
+    <div class="top-label">ANTES DE COMEÇAR</div>
+    <div class="slide-content">
+        <h2>Que regras sugerem para esta grelha?</h2>
+        <figure class="puzzle-figure">
+            <table class="puzzle-board shikaku-board shikaku-4" aria-label="Shikaku 01, grelha de 4 por 4">
+                <tbody>
+                    <tr>
+                        <td>6</td>
+                        <td aria-label="Casa sem pista"></td>
+                        <td aria-label="Casa sem pista"></td>
+                        <td aria-label="Casa sem pista"></td>
+                    </tr>
+                    <tr>
+                        <td aria-label="Casa sem pista"></td>
+                        <td aria-label="Casa sem pista"></td>
+                        <td aria-label="Casa sem pista"></td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td aria-label="Casa sem pista"></td>
+                        <td>3</td>
+                        <td aria-label="Casa sem pista"></td>
+                        <td aria-label="Casa sem pista"></td>
+                    </tr>
+                    <tr>
+                        <td aria-label="Casa sem pista"></td>
+                        <td>3</td>
+                        <td aria-label="Casa sem pista"></td>
+                        <td>2</td>
+                    </tr>
+                </tbody>
+            </table>
+        </figure>
+    </div>
+    <div class="slide-number">04</div>
+    <aside class="notes">
+        Pedir que observem a grelha em silêncio por instantes e discutam o que os números poderão indicar. Ouvir as propostas antes de explicar as regras.
+    </aside>
+</section>
+
+<section>
+    <div class="top-label">SHIKAKU · REGRAS E DICAS</div>
+    <div class="slide-content">
+        <h2>Dividir a grelha em retângulos</h2>
+        <div class="grid-2 lesson-examples">
+            <div class="card light">
+                <h3>As regras</h3>
+                <p>Cubram toda a grelha com retângulos, sem sobreposições. Cada retângulo contém uma única pista, que indica quantas casas ocupa.</p>
+            </div>
+            <div class="card ">
+                <h3>Como começar</h3>
+                <p>Um 6 pode formar 1 × 6 ou 2 × 3, em qualquer orientação. Eliminem as formas que saem da grelha ou apanham outra pista.</p>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">05</div>
+    <aside class="notes">
+        Um quadrado também conta como retângulo. Regras: https://www.nikoli.co.jp/en/puzzles/shikaku/
+    </aside>
+</section>
+
+<section>
+    <div class="top-label">SHIKAKU · PUZZLE 01</div>
+    <div class="slide-content">
+        <h2>Vamos resolver em conjunto</h2>
+        <figure class="puzzle-figure">
+            <table class="puzzle-board shikaku-board shikaku-4" aria-label="Shikaku 01, grelha de 4 por 4">
+                <tbody>
+                    <tr>
+                        <td>6</td>
+                        <td aria-label="Casa sem pista"></td>
+                        <td aria-label="Casa sem pista"></td>
+                        <td aria-label="Casa sem pista"></td>
+                    </tr>
+                    <tr>
+                        <td aria-label="Casa sem pista"></td>
+                        <td aria-label="Casa sem pista"></td>
+                        <td aria-label="Casa sem pista"></td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td aria-label="Casa sem pista"></td>
+                        <td>3</td>
+                        <td aria-label="Casa sem pista"></td>
+                        <td aria-label="Casa sem pista"></td>
+                    </tr>
+                    <tr>
+                        <td aria-label="Casa sem pista"></td>
+                        <td>3</td>
+                        <td aria-label="Casa sem pista"></td>
+                        <td>2</td>
+                    </tr>
+                </tbody>
+            </table>
+        </figure>
+        <p class="lesson-note center">Qual das formas para o 6 apanha também um 3?</p>
+    </div>
+    <div class="slide-number">06</div>
+    <aside class="notes">
+        O 6 em três linhas por duas colunas apanha o 3 da terceira linha. O 6 fica em duas linhas por três colunas. O 2 de cima tem de cobrir o canto. Em baixo, os dois 3 ficam na horizontal e ocupam as três casas à esquerda de cada linha. O outro 2 ocupa as duas casas que sobram na última coluna.
+    </aside>
+</section>
+
+<section>
+    <div class="top-label">SHIKAKU · PUZZLE 02</div>
+    <div class="slide-content">
+        <h2>Agora, experimentem sozinhos</h2>
+        <figure class="puzzle-figure">
+            <table class="puzzle-board shikaku-board shikaku-5" aria-label="Shikaku 02, grelha de 5 por 5">
+                <tbody>
+                    <tr>
+                        <td aria-label="Casa sem pista"></td>
+                        <td aria-label="Casa sem pista"></td>
+                        <td aria-label="Casa sem pista"></td>
+                        <td>4</td>
+                        <td aria-label="Casa sem pista"></td>
+                    </tr>
+                    <tr>
+                        <td aria-label="Casa sem pista"></td>
+                        <td aria-label="Casa sem pista"></td>
+                        <td>6</td>
+                        <td aria-label="Casa sem pista"></td>
+                        <td aria-label="Casa sem pista"></td>
+                    </tr>
+                    <tr>
+                        <td aria-label="Casa sem pista"></td>
+                        <td>4</td>
+                        <td aria-label="Casa sem pista"></td>
+                        <td aria-label="Casa sem pista"></td>
+                        <td>6</td>
+                    </tr>
+                    <tr>
+                        <td aria-label="Casa sem pista"></td>
+                        <td aria-label="Casa sem pista"></td>
+                        <td aria-label="Casa sem pista"></td>
+                        <td aria-label="Casa sem pista"></td>
+                        <td aria-label="Casa sem pista"></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td aria-label="Casa sem pista"></td>
+                        <td>2</td>
+                        <td aria-label="Casa sem pista"></td>
+                        <td aria-label="Casa sem pista"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </figure>
+    </div>
+    <div class="slide-number">07</div>
+    <aside class="notes">
+        Dar tempo de trabalho individual. Se pedirem uma pista, começar pelo canto inferior direito: qual é a única pista cujo retângulo pode chegar até lá? É o 6 da direita, que ocupa três linhas e duas colunas. Usar a solução para a discussão final se o tempo permitir.
+    </aside>
+</section>
+
+<section>
+    <div class="top-label">ANTES DE COMEÇAR</div>
+    <div class="slide-content">
+        <h2>O que acham que é para fazer?</h2>
+        <img class="lesson-puzzle-image" data-puzzle="kakuro01" width="462" height="470" alt="Grelha de Kakuro 01">
+    </div>
+    <div class="slide-number">08</div>
+    <aside class="notes">
+        Mostrar apenas a grelha. Pedir à turma que discuta o que significam as casas brancas, as diagonais e os números. Ouvir hipóteses antes de explicar as regras e distribuir a ficha.
+    </aside>
+</section>
+
+<section>
+    <div class="top-label">KAKURO · REGRAS E DICAS</div>
+    <div class="slide-content">
+        <h2>Preencher cruzando somas</h2>
+        <div class="grid-2 lesson-examples">
+            <div class="card light">
+                <h3>As regras</h3>
+                <p>Preencham as casas brancas com números de 1 a 9. A pista acima da diagonal dá a soma para a direita. A pista abaixo dá a soma para baixo. Cada sequência é preenchida sem repetições.</p>
+            </div>
+            <div class="card ">
+                <h3>Como começar</h3>
+                <p>Em duas casas, 4 só pode dar 1 + 3. Em três casas, 7 só pode dar 1 + 2 + 4. Se estas somas se cruzarem, que número aparece nas duas listas?</p>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">09</div>
+    <aside class="notes">
+        Revelar que a casa comum tem de receber o 1. Regras: https://www.nikoli.co.jp/en/puzzles/kakuro/
+    </aside>
+</section>
+
+<section>
+    <div class="top-label">KAKURO · PUZZLE 01</div>
+    <div class="slide-content">
+        <h2>Vamos resolver em conjunto</h2>
+        <img class="lesson-puzzle-image" data-puzzle="kakuro01" width="462" height="470" alt="Grelha de Kakuro 01">
+        <p class="lesson-note center">Comecem pelo 4 da última linha e cruzem-no com o 7 vertical.</p>
+    </div>
+    <div class="slide-number">10</div>
+    <aside class="notes">
+        Perguntar o que indica o 4 da última linha. Só pode dar 1 e 3. O 7 vertical da terceira coluna dá 1, 2 e 4. Na casa comum tem de ficar o 1, por isso o 3 fica logo à esquerda. O 6 vertical da segunda coluna é 1 + 2 + 3. No fim, confirmar todas as somas com a turma. Solução por linhas, da segunda à quinta: 9 2 / 1 2 5 3 / 2 4 3 1 / 3 1.
+    </aside>
+</section>
+
+<section>
+    <div class="top-label">KAKURO · PUZZLE 02</div>
+    <div class="slide-content">
+        <h2>Agora, cada um resolve a sua grelha</h2>
+        <img class="lesson-puzzle-image" data-puzzle="kakuro02" width="462" height="470" alt="Grelha de Kakuro 02">
+    </div>
+    <div class="slide-number">11</div>
+    <aside class="notes">
+        Dar tempo de trabalho individual. Se alguém pedir uma pista, o 3 vertical tem de ser 1 + 2. A soma de 30 em quatro casas tem de ser 6 + 7 + 8 + 9. A solução está na folha da aula.
+    </aside>
+</section>
+
+<section>
+    <div class="top-label">SUDOKU · PARA RECORDAR</div>
+    <div class="slide-content">
+        <h2>Por onde começariam?</h2>
+        <figure class="puzzle-figure">
+            <table class="puzzle-board sudoku-board" aria-label="Sudoku 01 para observar">
+                <thead>
+                    <tr>
+                        <td class="coordinate-corner"></td>
+                        <th scope="col">C1</th>
+                        <th scope="col">C2</th>
+                        <th scope="col">C3</th>
+                        <th scope="col">C4</th>
+                        <th scope="col">C5</th>
+                        <th scope="col">C6</th>
+                        <th scope="col">C7</th>
+                        <th scope="col">C8</th>
+                        <th scope="col">C9</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">L1</th>
+                        <td class="edge-top edge-left" aria-label="casa vazia"></td>
+                        <td class="edge-top" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="9">9</td>
+                        <td class="edge-top edge-left" aria-label="casa vazia"></td>
+                        <td class="edge-top" aria-label="2">2</td>
+                        <td class="edge-top edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-left" aria-label="1">1</td>
+                        <td class="edge-top" aria-label="8">8</td>
+                        <td class="edge-top edge-right" aria-label="casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L2</th>
+                        <td class="edge-left" aria-label="casa vazia"></td>
+                        <td aria-label="casa vazia"></td>
+                        <td class="edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-left" aria-label="casa vazia"></td>
+                        <td aria-label="casa vazia"></td>
+                        <td class="edge-right" aria-label="7">7</td>
+                        <td class="edge-left" aria-label="casa vazia"></td>
+                        <td aria-label="casa vazia"></td>
+                        <td class="edge-right" aria-label="2">2</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L3</th>
+                        <td class="edge-left edge-bottom" aria-label="2">2</td>
+                        <td class="edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-left edge-bottom" aria-label="1">1</td>
+                        <td class="edge-bottom" aria-label="4">4</td>
+                        <td class="edge-bottom edge-right" aria-label="8">8</td>
+                        <td class="edge-left edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom edge-right" aria-label="casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L4</th>
+                        <td class="edge-top edge-left" aria-label="casa vazia"></td>
+                        <td class="edge-top" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-left" aria-label="7">7</td>
+                        <td class="edge-top" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-left" aria-label="casa vazia"></td>
+                        <td class="edge-top" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L5</th>
+                        <td class="edge-left" aria-label="casa vazia"></td>
+                        <td aria-label="3">3</td>
+                        <td class="edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-left" aria-label="casa vazia"></td>
+                        <td aria-label="9">9</td>
+                        <td class="edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-left" aria-label="casa vazia"></td>
+                        <td aria-label="4">4</td>
+                        <td class="edge-right" aria-label="5">5</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L6</th>
+                        <td class="edge-left edge-bottom" aria-label="9">9</td>
+                        <td class="edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom edge-right" aria-label="6">6</td>
+                        <td class="edge-left edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom" aria-label="5">5</td>
+                        <td class="edge-bottom edge-right" aria-label="4">4</td>
+                        <td class="edge-left edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom edge-right" aria-label="1">1</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L7</th>
+                        <td class="edge-top edge-left" aria-label="casa vazia"></td>
+                        <td class="edge-top" aria-label="5">5</td>
+                        <td class="edge-top edge-right" aria-label="4">4</td>
+                        <td class="edge-top edge-left" aria-label="casa vazia"></td>
+                        <td class="edge-top" aria-label="8">8</td>
+                        <td class="edge-top edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-left" aria-label="2">2</td>
+                        <td class="edge-top" aria-label="9">9</td>
+                        <td class="edge-top edge-right" aria-label="7">7</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L8</th>
+                        <td class="edge-left" aria-label="casa vazia"></td>
+                        <td aria-label="9">9</td>
+                        <td class="edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-left" aria-label="casa vazia"></td>
+                        <td aria-label="casa vazia"></td>
+                        <td class="edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-left" aria-label="3">3</td>
+                        <td aria-label="1">1</td>
+                        <td class="edge-right" aria-label="casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L9</th>
+                        <td class="edge-left edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom edge-right" aria-label="3">3</td>
+                        <td class="edge-left edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-left edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom edge-right" aria-label="6">6</td>
+                    </tr>
+                </tbody>
+            </table>
+        </figure>
+    </div>
+    <div class="slide-number">12</div>
+    <aside class="notes">
+        Projetar o sudoku 01 antes da revisão. Pedir à turma que recorde as regras e proponha onde começaria. Guardar a resolução para depois das demonstrações.
+    </aside>
+</section>
+
+<section>
+    <div class="top-label">SUDOKU · REVISÃO</div>
+    <div class="slide-content">
+        <h2>Um só número cabe nesta casa</h2>
+        <div class="sudoku-demonstration">
+            <table class="puzzle-board sudoku-board sudoku-teaching" aria-label="Sudoku 01. Casa em foco na última linha, coluna 8.">
+                <thead>
+                    <tr>
+                        <td class="coordinate-corner"></td>
+                        <th scope="col">C1</th>
+                        <th scope="col">C2</th>
+                        <th scope="col">C3</th>
+                        <th scope="col">C4</th>
+                        <th scope="col">C5</th>
+                        <th scope="col">C6</th>
+                        <th scope="col">C7</th>
+                        <th scope="col">C8</th>
+                        <th scope="col">C9</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">L1</th>
+                        <td class="edge-top edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-top" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-right">9</td>
+                        <td class="edge-top edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-top">2</td>
+                        <td class="edge-top edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-left">1</td>
+                        <td class="edge-top sudoku-source">8</td>
+                        <td class="edge-top edge-right" aria-label="Casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L2</th>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td aria-label="Casa vazia"></td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td aria-label="Casa vazia"></td>
+                        <td class="edge-right">7</td>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td aria-label="Casa vazia"></td>
+                        <td class="edge-right">2</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L3</th>
+                        <td class="edge-bottom edge-left">2</td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom edge-left">1</td>
+                        <td class="edge-bottom">4</td>
+                        <td class="edge-right edge-bottom">8</td>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom" aria-label="Casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L4</th>
+                        <td class="edge-top edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-top" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-left">7</td>
+                        <td class="edge-top" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-top" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="Casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L5</th>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td>3</td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td>9</td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td class="sudoku-source">4</td>
+                        <td class="edge-right">5</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L6</th>
+                        <td class="edge-bottom edge-left">9</td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom">6</td>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom">5</td>
+                        <td class="edge-right edge-bottom">4</td>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom">1</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L7</th>
+                        <td class="edge-top edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-top">5</td>
+                        <td class="edge-top edge-right">4</td>
+                        <td class="edge-top edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-top">8</td>
+                        <td class="edge-top edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-left sudoku-zone">2</td>
+                        <td class="edge-top sudoku-zone">9</td>
+                        <td class="edge-top edge-right sudoku-zone">7</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L8</th>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td>9</td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td aria-label="Casa vazia"></td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-left sudoku-zone">3</td>
+                        <td class="sudoku-zone">1</td>
+                        <td class="edge-right sudoku-zone" aria-label="Casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L9</th>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom">3</td>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom edge-left sudoku-zone" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom sudoku-zone focus-cell"><span class="fragment sudoku-placement" data-fragment-index="1" aria-label="Preencher com 5">5</span></td>
+                        <td class="edge-right edge-bottom sudoku-zone">6</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div>
+                <p>No bloco de baixo, à direita, faltam <strong>4, 5 e 8</strong>.</p>
+                <p class="fragment" data-fragment-index="0">Na coluna 8 já há um <strong>4</strong> e um <strong>8</strong>. Nenhum deles pode repetir-se.</p>
+                <p class="fragment sudoku-takeaway" data-fragment-index="1">Na casa assinalada só cabe o <strong>5</strong>.</p>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">13</div>
+    <aside class="notes">
+        4 min para a observação e a revisão. Recordar que cada linha, coluna e bloco de 3 × 3 tem os números de 1 a 9, uma vez cada. A casa em foco é L9C8, ou seja, linha 9, coluna 8. Apontar os dois números já presentes na coluna antes de escrever o 5. As casas vazias não assinaladas também fazem parte do jogo.
+    </aside>
+</section>
+
+<section>
+    <div class="top-label">SUDOKU · ESTRATÉGIA 1</div>
+    <div class="slide-content">
+        <h2>Uma só casa aceita o 9</h2>
+        <div class="sudoku-demonstration">
+            <table class="puzzle-board sudoku-board sudoku-teaching" aria-label="Sudoku 01 após colocar o 5. Procurar o 9 no bloco de cima, ao centro.">
+                <thead>
+                    <tr>
+                        <td class="coordinate-corner"></td>
+                        <th scope="col">C1</th>
+                        <th scope="col">C2</th>
+                        <th scope="col">C3</th>
+                        <th scope="col">C4</th>
+                        <th scope="col">C5</th>
+                        <th scope="col">C6</th>
+                        <th scope="col">C7</th>
+                        <th scope="col">C8</th>
+                        <th scope="col">C9</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">L1</th>
+                        <td class="edge-top edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-top" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-right sudoku-source">9</td>
+                        <td class="edge-top edge-left sudoku-zone"><span class="fragment sudoku-excluded" data-fragment-index="0" aria-label="O 9 não cabe aqui">×</span></td>
+                        <td class="edge-top sudoku-zone">2</td>
+                        <td class="edge-top edge-right sudoku-zone"><span class="fragment sudoku-excluded" data-fragment-index="0" aria-label="O 9 não cabe aqui">×</span></td>
+                        <td class="edge-top edge-left">1</td>
+                        <td class="edge-top">8</td>
+                        <td class="edge-top edge-right" aria-label="Casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L2</th>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td aria-label="Casa vazia"></td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-left sudoku-zone focus-cell"><span class="fragment sudoku-placement" data-fragment-index="1" aria-label="Preencher com 9">9</span></td>
+                        <td class="sudoku-zone"><span class="fragment sudoku-excluded" data-fragment-index="0" aria-label="O 9 não cabe aqui">×</span></td>
+                        <td class="edge-right sudoku-zone">7</td>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td aria-label="Casa vazia"></td>
+                        <td class="edge-right">2</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L3</th>
+                        <td class="edge-bottom edge-left">2</td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom edge-left sudoku-zone">1</td>
+                        <td class="edge-bottom sudoku-zone">4</td>
+                        <td class="edge-right edge-bottom sudoku-zone">8</td>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom" aria-label="Casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L4</th>
+                        <td class="edge-top edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-top" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-left">7</td>
+                        <td class="edge-top" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-top" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="Casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L5</th>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td>3</td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td class="sudoku-source">9</td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td>4</td>
+                        <td class="edge-right">5</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L6</th>
+                        <td class="edge-bottom edge-left">9</td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom">6</td>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom">5</td>
+                        <td class="edge-right edge-bottom">4</td>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom">1</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L7</th>
+                        <td class="edge-top edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-top">5</td>
+                        <td class="edge-top edge-right">4</td>
+                        <td class="edge-top edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-top">8</td>
+                        <td class="edge-top edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-left">2</td>
+                        <td class="edge-top">9</td>
+                        <td class="edge-top edge-right">7</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L8</th>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td>9</td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td aria-label="Casa vazia"></td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-left">3</td>
+                        <td>1</td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L9</th>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom">3</td>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom filled-cell">5</td>
+                        <td class="edge-right edge-bottom">6</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div>
+                <p>Procurem o <strong>9</strong> no bloco de cima, ao centro. Há quatro casas vazias.</p>
+                <p class="fragment" data-fragment-index="0">O 9 na <strong>linha 1</strong> exclui duas casas. O 9 na <strong>coluna 5</strong> exclui outra.</p>
+                <p class="fragment sudoku-takeaway" data-fragment-index="1">O 9 só pode ficar na <strong>linha 2, coluna 4</strong>.</p>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">14</div>
+    <aside class="notes">
+        A partir daqui reservar cerca de 10 min para estas três demonstrações. Mostre o bloco e conte as quatro casas vazias com a turma. As cruzes querem dizer «aqui não pode ficar o 9». Mesmo que a casa final aceite outros candidatos quando vista isoladamente, é a única que pode receber o 9 neste bloco. Antes do slide seguinte, colocar também o 9 em L9C6: a linha 8 já tem 9, a coluna 4 tem o 9 de L2C4 e a coluna 5 tem o 9 de L5C5. Assim sobra L9C6 para o 9 do bloco de baixo, ao centro.
+    </aside>
+</section>
+
+<section>
+    <div class="top-label">SUDOKU · ESTRATÉGIA 2</div>
+    <div class="slide-content">
+        <h2>O 5 só cabe na linha de cima</h2>
+        <div class="sudoku-demonstration">
+            <table class="puzzle-board sudoku-board sudoku-teaching" aria-label="Sudoku 01 após colocar os dois noves. Procurar o 5 no bloco de cima, ao centro.">
+                <thead>
+                    <tr>
+                        <td class="coordinate-corner"></td>
+                        <th scope="col">C1</th>
+                        <th scope="col">C2</th>
+                        <th scope="col">C3</th>
+                        <th scope="col">C4</th>
+                        <th scope="col">C5</th>
+                        <th scope="col">C6</th>
+                        <th scope="col">C7</th>
+                        <th scope="col">C8</th>
+                        <th scope="col">C9</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">L1</th>
+                        <td class="edge-top edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-top" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-right">9</td>
+                        <td class="edge-top edge-left sudoku-zone focus-cell"><span class="fragment sudoku-pencil" data-fragment-index="0" aria-label="O 5 é uma possibilidade">5?</span></td>
+                        <td class="edge-top sudoku-zone">2</td>
+                        <td class="edge-top edge-right sudoku-zone focus-cell"><span class="fragment sudoku-pencil" data-fragment-index="0" aria-label="O 5 é uma possibilidade">5?</span></td>
+                        <td class="edge-top edge-left">1</td>
+                        <td class="edge-top">8</td>
+                        <td class="edge-top edge-right" aria-label="Casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L2</th>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td aria-label="Casa vazia"></td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-left sudoku-zone filled-cell">9</td>
+                        <td class="sudoku-zone"><span class="fragment sudoku-excluded" data-fragment-index="0" aria-label="O 5 não cabe aqui">×</span></td>
+                        <td class="edge-right sudoku-zone">7</td>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td aria-label="Casa vazia"></td>
+                        <td class="edge-right">2</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L3</th>
+                        <td class="edge-bottom edge-left">2</td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom edge-left sudoku-zone">1</td>
+                        <td class="edge-bottom sudoku-zone">4</td>
+                        <td class="edge-right edge-bottom sudoku-zone">8</td>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom" aria-label="Casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L4</th>
+                        <td class="edge-top edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-top" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-left">7</td>
+                        <td class="edge-top" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-top" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="Casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L5</th>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td>3</td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td>9</td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td>4</td>
+                        <td class="edge-right">5</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L6</th>
+                        <td class="edge-bottom edge-left">9</td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom">6</td>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom sudoku-source">5</td>
+                        <td class="edge-right edge-bottom">4</td>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom">1</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L7</th>
+                        <td class="edge-top edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-top">5</td>
+                        <td class="edge-top edge-right">4</td>
+                        <td class="edge-top edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-top">8</td>
+                        <td class="edge-top edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-left">2</td>
+                        <td class="edge-top">9</td>
+                        <td class="edge-top edge-right">7</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L8</th>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td>9</td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td aria-label="Casa vazia"></td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-left">3</td>
+                        <td>1</td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L9</th>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom">3</td>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom filled-cell">9</td>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom filled-cell">5</td>
+                        <td class="edge-right edge-bottom">6</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div>
+                <p>Voltem ao <strong>bloco de cima, ao centro</strong>. Agora procurem o 5.</p>
+                <p class="fragment" data-fragment-index="0">O 5 que já está na <strong>coluna 5</strong> exclui a casa do meio. Sobram as duas casas marcadas <strong>5?</strong>.</p>
+                <p class="fragment sudoku-takeaway" data-fragment-index="1">As duas ficam na <strong>linha 1</strong>. Uma delas terá de receber o 5.</p>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">15</div>
+    <aside class="notes">
+        O quadro parte dos três preenchimentos L9C8=5, L2C4=9 e L9C6=9. Os números pequenos seguidos de ponto de interrogação indicam possibilidades. A cruz só exclui o 5. Neste momento já sabemos em que linha do bloco ficará o 5, mas ainda não sabemos em qual das duas casas.
+    </aside>
+</section>
+
+<section>
+    <div class="top-label">SUDOKU · ESTRATÉGIA 2</div>
+    <div class="slide-content">
+        <h2>Agora olhem para a linha toda</h2>
+        <div class="sudoku-demonstration">
+            <table class="puzzle-board sudoku-board sudoku-teaching" aria-label="A primeira linha do Sudoku 01. Verificação de todas as casas vazias para o 5.">
+                <thead>
+                    <tr>
+                        <td class="coordinate-corner"></td>
+                        <th scope="col">C1</th>
+                        <th scope="col">C2</th>
+                        <th scope="col">C3</th>
+                        <th scope="col">C4</th>
+                        <th scope="col">C5</th>
+                        <th scope="col">C6</th>
+                        <th scope="col">C7</th>
+                        <th scope="col">C8</th>
+                        <th scope="col">C9</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">L1</th>
+                        <td class="edge-top edge-left sudoku-line"><span class="fragment custom sudoku-pencil sudoku-cancel" data-fragment-index="1" aria-label="Candidato 5, riscado durante a explicação">5?</span></td>
+                        <td class="edge-top sudoku-line"><span class="fragment sudoku-excluded" data-fragment-index="0" aria-label="Já há um 5 na coluna 2">×</span></td>
+                        <td class="edge-top edge-right sudoku-line">9</td>
+                        <td class="edge-top edge-left sudoku-zone sudoku-line focus-cell"><span class="sudoku-pencil" aria-label="O 5 é uma possibilidade">5?</span></td>
+                        <td class="edge-top sudoku-zone sudoku-line">2</td>
+                        <td class="edge-top edge-right sudoku-zone sudoku-line focus-cell"><span class="sudoku-pencil" aria-label="O 5 é uma possibilidade">5?</span></td>
+                        <td class="edge-top edge-left sudoku-line">1</td>
+                        <td class="edge-top sudoku-line">8</td>
+                        <td class="edge-top edge-right sudoku-line"><span class="fragment sudoku-excluded" data-fragment-index="0" aria-label="Já há um 5 na coluna 9">×</span></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L2</th>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td aria-label="Casa vazia"></td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-left sudoku-zone filled-cell">9</td>
+                        <td class="sudoku-zone" aria-label="Casa vazia"></td>
+                        <td class="edge-right sudoku-zone">7</td>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td aria-label="Casa vazia"></td>
+                        <td class="edge-right">2</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L3</th>
+                        <td class="edge-bottom edge-left">2</td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom edge-left sudoku-zone">1</td>
+                        <td class="edge-bottom sudoku-zone">4</td>
+                        <td class="edge-right edge-bottom sudoku-zone">8</td>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom" aria-label="Casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L4</th>
+                        <td class="edge-top edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-top" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-left">7</td>
+                        <td class="edge-top" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-top" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="Casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L5</th>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td>3</td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td>9</td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td>4</td>
+                        <td class="edge-right sudoku-source">5</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L6</th>
+                        <td class="edge-bottom edge-left">9</td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom">6</td>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom">5</td>
+                        <td class="edge-right edge-bottom">4</td>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom">1</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L7</th>
+                        <td class="edge-top edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-top sudoku-source">5</td>
+                        <td class="edge-top edge-right">4</td>
+                        <td class="edge-top edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-top">8</td>
+                        <td class="edge-top edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-left">2</td>
+                        <td class="edge-top">9</td>
+                        <td class="edge-top edge-right">7</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L8</th>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td>9</td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td aria-label="Casa vazia"></td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-left">3</td>
+                        <td>1</td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L9</th>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom">3</td>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom filled-cell">9</td>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom filled-cell">5</td>
+                        <td class="edge-right edge-bottom">6</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div>
+                <p>O 5 da linha 1 tem de ficar em <strong>C4 ou C6</strong>, dentro do bloco do meio.</p>
+                <p class="fragment" data-fragment-index="0">Em <strong>C2 e C9</strong>, o 5 já está excluído. As duas colunas já têm um 5.</p>
+                <p class="fragment sudoku-takeaway" data-fragment-index="1">Em <strong>C1</strong>, riscamos o 5 porque ele tem de ficar no bloco do meio.</p>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">16</div>
+    <aside class="notes">
+        Percorrer as cinco casas vazias da linha 1. O 5 de L7C2 exclui L1C2 e o de L5C9 exclui L1C9. As casas L1C4 e L1C6 continuam possíveis dentro do bloco de cima, ao centro. L1C1 é a única nova eliminação e fica vazia, com 3, 4, 6 e 7 como possibilidades. Passar diretamente à dedução com o 7.
+    </aside>
+</section>
+
+<section>
+    <div class="top-label">SUDOKU · PUZZLE 01</div>
+    <div class="slide-content">
+        <h2>Experimentem o mesmo com o 7</h2>
+        <div class="sudoku-demonstration">
+            <table class="puzzle-board sudoku-board sudoku-teaching" aria-label="Sudoku 01. O 7 fica na terceira linha do bloco superior direito.">
+                <thead>
+                    <tr>
+                        <td class="coordinate-corner"></td>
+                        <th scope="col">C1</th>
+                        <th scope="col">C2</th>
+                        <th scope="col">C3</th>
+                        <th scope="col">C4</th>
+                        <th scope="col">C5</th>
+                        <th scope="col">C6</th>
+                        <th scope="col">C7</th>
+                        <th scope="col">C8</th>
+                        <th scope="col">C9</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">L1</th>
+                        <td class="edge-top edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-top" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-right">9</td>
+                        <td class="edge-top edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-top">2</td>
+                        <td class="edge-top edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-left sudoku-zone">1</td>
+                        <td class="edge-top sudoku-zone">8</td>
+                        <td class="edge-top edge-right sudoku-zone" aria-label="Casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L2</th>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td aria-label="Casa vazia"></td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-left filled-cell">9</td>
+                        <td aria-label="Casa vazia"></td>
+                        <td class="edge-right">7</td>
+                        <td class="edge-left sudoku-zone" aria-label="Casa vazia"></td>
+                        <td class="sudoku-zone" aria-label="Casa vazia"></td>
+                        <td class="edge-right sudoku-zone">2</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L3</th>
+                        <td class="edge-bottom edge-left sudoku-line">2</td>
+                        <td class="edge-bottom sudoku-line"><span class="fragment custom sudoku-pencil sudoku-cancel" data-fragment-index="0" aria-label="Candidato 7, riscado durante a explicação">7?</span></td>
+                        <td class="edge-right edge-bottom sudoku-line"><span class="fragment custom sudoku-pencil sudoku-cancel" data-fragment-index="0" aria-label="Candidato 7, riscado durante a explicação">7?</span></td>
+                        <td class="edge-bottom edge-left sudoku-line">1</td>
+                        <td class="edge-bottom sudoku-line">4</td>
+                        <td class="edge-right edge-bottom sudoku-line">8</td>
+                        <td class="edge-bottom edge-left sudoku-zone sudoku-line focus-cell"><span class="sudoku-pencil" aria-label="O 7 é uma possibilidade">7?</span></td>
+                        <td class="edge-bottom sudoku-zone sudoku-line focus-cell"><span class="sudoku-pencil" aria-label="O 7 é uma possibilidade">7?</span></td>
+                        <td class="edge-right edge-bottom sudoku-zone sudoku-line" aria-label="Casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L4</th>
+                        <td class="edge-top edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-top" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-left">7</td>
+                        <td class="edge-top" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-top" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="Casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L5</th>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td>3</td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td>9</td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td>4</td>
+                        <td class="edge-right">5</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L6</th>
+                        <td class="edge-bottom edge-left">9</td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom">6</td>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom">5</td>
+                        <td class="edge-right edge-bottom">4</td>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom">1</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L7</th>
+                        <td class="edge-top edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-top">5</td>
+                        <td class="edge-top edge-right">4</td>
+                        <td class="edge-top edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-top">8</td>
+                        <td class="edge-top edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-top edge-left">2</td>
+                        <td class="edge-top">9</td>
+                        <td class="edge-top edge-right">7</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L8</th>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td>9</td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-left" aria-label="Casa vazia"></td>
+                        <td aria-label="Casa vazia"></td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                        <td class="edge-left">3</td>
+                        <td>1</td>
+                        <td class="edge-right" aria-label="Casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L9</th>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom">3</td>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom" aria-label="Casa vazia"></td>
+                        <td class="edge-right edge-bottom filled-cell">9</td>
+                        <td class="edge-bottom edge-left" aria-label="Casa vazia"></td>
+                        <td class="edge-bottom filled-cell">5</td>
+                        <td class="edge-right edge-bottom">6</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div>
+                <p>No <strong>bloco de cima, à direita</strong>, o 7 só cabe nas duas casas marcadas. Ambas ficam na linha 3.</p>
+                <p class="fragment" data-fragment-index="0">Riscamos o 7 das duas casas vazias da <strong>linha 3 no bloco da esquerda</strong>.</p>
+                <p class="fragment sudoku-takeaway" data-fragment-index="1">Nessas casas sobravam <strong>6 ou 7</strong> e <strong>5 ou 7</strong>. Podemos escrever <strong>6</strong> e <strong>5</strong>, por esta ordem.</p>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">17</div>
+    <aside class="notes">
+        O 7 da linha 2 exclui as duas casas vazias dessa linha no bloco superior direito. O 7 da coluna 9 exclui L1C9 e L3C9. Sobram L3C7 e L3C8 para o 7 do bloco. Ao retirá-lo de L3C2 e L3C3, ficamos com L3C2=6 e L3C3=5. Deixar o resto da resolução para os preenchimentos diretos e as posições únicas. O percurso está no PDF da aula.
+    </aside>
+</section>
+
+<section>
+    <div class="top-label">SUDOKU · ESTRATÉGIA 3</div>
+    <div class="slide-content">
+        <h2>Duas casas reservam 2 e 8</h2>
+        <div class="sudoku-demonstration">
+            <table class="puzzle-board sudoku-board sudoku-column" aria-label="Recorte da coluna 2, com o par 2 e 8 nas linhas 2 e 6.">
+                <thead>
+                    <tr>
+                        <td class="coordinate-corner"></td>
+                        <th scope="col">C2</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">L1</th>
+                        <td class="edge-top edge-left edge-right" aria-label="Casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L2</th>
+                        <td class="edge-left edge-right focus-cell"><span class="sudoku-pencil" aria-label="Candidatos 2 e 8">2 · 8</span></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L3</th>
+                        <td class="edge-bottom edge-left edge-right">1</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L4</th>
+                        <td class="edge-top edge-left edge-right">4</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L5</th>
+                        <td class="edge-left edge-right"><span class="fragment custom sudoku-pencil sudoku-cancel" data-fragment-index="0" aria-label="Candidatos 2 e 8 a retirar">2 · 8</span> <span class="sudoku-pencil" aria-label="Candidato 9">9</span></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L6</th>
+                        <td class="edge-bottom edge-left edge-right focus-cell"><span class="sudoku-pencil" aria-label="Candidatos 2 e 8">2 · 8</span></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L7</th>
+                        <td class="edge-top edge-left edge-right">5</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L8</th>
+                        <td class="edge-left edge-right">7</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L9</th>
+                        <td class="edge-bottom edge-left edge-right"><span class="fragment custom sudoku-pencil sudoku-cancel" data-fragment-index="0" aria-label="Candidato 2 a retirar">2</span> <span class="sudoku-pencil" aria-label="Candidatos 3, 6 e 9">· 3 · 6 · 9</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div>
+                <p>Na coluna 2, as casas das linhas <strong>2 e 6</strong> só aceitam <strong>2 ou 8</strong>. Uma ficará com o 2, a outra com o 8.</p>
+                <p class="fragment" data-fragment-index="0">Riscamos o 2 e o 8 das restantes casas desta coluna onde apareçam como possibilidades.</p>
+                <p class="fragment sudoku-takeaway" data-fragment-index="0">Na <strong>linha 5</strong> sobra o <strong>9</strong>. Na linha 9 ainda ficam três possibilidades.</p>
+            </div>
+        </div>
+    </div>
+    <div class="slide-number">18</div>
+    <aside class="notes">
+        Este recorte mostra apenas a coluna. As listas já foram obtidas por cruzamento com as linhas e os blocos correspondentes. Na linha 5 a lista é 2, 8, 9. Na linha 9 a lista é 2, 3, 6, 9. Não é preciso decidir qual das duas casas marcadas recebe o 2 para eliminar 2 e 8 das outras casas. Pedir à turma que diga o que sobra na linha 5 antes de voltar ao primeiro sudoku.
+    </aside>
+</section>
+
+<section>
+    <div class="top-label">SUDOKU · PUZZLE 01</div>
+    <div class="slide-content">
+        <h2>Vamos resolver em conjunto</h2>
+        <figure class="puzzle-figure">
+            <table class="puzzle-board sudoku-board" aria-label="Sudoku 01 por resolver, para trabalho em conjunto">
+                <thead>
+                    <tr>
+                        <td class="coordinate-corner"></td>
+                        <th scope="col">C1</th>
+                        <th scope="col">C2</th>
+                        <th scope="col">C3</th>
+                        <th scope="col">C4</th>
+                        <th scope="col">C5</th>
+                        <th scope="col">C6</th>
+                        <th scope="col">C7</th>
+                        <th scope="col">C8</th>
+                        <th scope="col">C9</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">L1</th>
+                        <td class="edge-top edge-left" aria-label="casa vazia"></td>
+                        <td class="edge-top" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="9">9</td>
+                        <td class="edge-top edge-left" aria-label="casa vazia"></td>
+                        <td class="edge-top" aria-label="2">2</td>
+                        <td class="edge-top edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-left" aria-label="1">1</td>
+                        <td class="edge-top" aria-label="8">8</td>
+                        <td class="edge-top edge-right" aria-label="casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L2</th>
+                        <td class="edge-left" aria-label="casa vazia"></td>
+                        <td aria-label="casa vazia"></td>
+                        <td class="edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-left" aria-label="casa vazia"></td>
+                        <td aria-label="casa vazia"></td>
+                        <td class="edge-right" aria-label="7">7</td>
+                        <td class="edge-left" aria-label="casa vazia"></td>
+                        <td aria-label="casa vazia"></td>
+                        <td class="edge-right" aria-label="2">2</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L3</th>
+                        <td class="edge-left edge-bottom" aria-label="2">2</td>
+                        <td class="edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-left edge-bottom" aria-label="1">1</td>
+                        <td class="edge-bottom" aria-label="4">4</td>
+                        <td class="edge-bottom edge-right" aria-label="8">8</td>
+                        <td class="edge-left edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom edge-right" aria-label="casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L4</th>
+                        <td class="edge-top edge-left" aria-label="casa vazia"></td>
+                        <td class="edge-top" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-left" aria-label="7">7</td>
+                        <td class="edge-top" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-left" aria-label="casa vazia"></td>
+                        <td class="edge-top" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L5</th>
+                        <td class="edge-left" aria-label="casa vazia"></td>
+                        <td aria-label="3">3</td>
+                        <td class="edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-left" aria-label="casa vazia"></td>
+                        <td aria-label="9">9</td>
+                        <td class="edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-left" aria-label="casa vazia"></td>
+                        <td aria-label="4">4</td>
+                        <td class="edge-right" aria-label="5">5</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L6</th>
+                        <td class="edge-left edge-bottom" aria-label="9">9</td>
+                        <td class="edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom edge-right" aria-label="6">6</td>
+                        <td class="edge-left edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom" aria-label="5">5</td>
+                        <td class="edge-bottom edge-right" aria-label="4">4</td>
+                        <td class="edge-left edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom edge-right" aria-label="1">1</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L7</th>
+                        <td class="edge-top edge-left" aria-label="casa vazia"></td>
+                        <td class="edge-top" aria-label="5">5</td>
+                        <td class="edge-top edge-right" aria-label="4">4</td>
+                        <td class="edge-top edge-left" aria-label="casa vazia"></td>
+                        <td class="edge-top" aria-label="8">8</td>
+                        <td class="edge-top edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-left" aria-label="2">2</td>
+                        <td class="edge-top" aria-label="9">9</td>
+                        <td class="edge-top edge-right" aria-label="7">7</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L8</th>
+                        <td class="edge-left" aria-label="casa vazia"></td>
+                        <td aria-label="9">9</td>
+                        <td class="edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-left" aria-label="casa vazia"></td>
+                        <td aria-label="casa vazia"></td>
+                        <td class="edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-left" aria-label="3">3</td>
+                        <td aria-label="1">1</td>
+                        <td class="edge-right" aria-label="casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L9</th>
+                        <td class="edge-left edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom edge-right" aria-label="3">3</td>
+                        <td class="edge-left edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-left edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom edge-right" aria-label="6">6</td>
+                    </tr>
+                </tbody>
+            </table>
+        </figure>
+    </div>
+    <div class="slide-number">19</div>
+    <aside class="notes">
+        Retomar a grelha inicial. Pedir à turma que proponha as jogadas e explique o que as torna certas. A resolução passo a passo está no fim do PDF de soluções da aula.
+    </aside>
+</section>
+
+<section>
+    <div class="top-label">SUDOKU · PUZZLE 02</div>
+    <div class="slide-content">
+        <h2>Agora, resolvam individualmente</h2>
+        <figure class="puzzle-figure">
+            <table class="puzzle-board sudoku-board" aria-label="Sudoku B por resolver">
+                <thead>
+                    <tr>
+                        <td class="coordinate-corner"></td>
+                        <th scope="col">C1</th>
+                        <th scope="col">C2</th>
+                        <th scope="col">C3</th>
+                        <th scope="col">C4</th>
+                        <th scope="col">C5</th>
+                        <th scope="col">C6</th>
+                        <th scope="col">C7</th>
+                        <th scope="col">C8</th>
+                        <th scope="col">C9</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">L1</th>
+                        <td class="edge-top edge-left" aria-label="casa vazia"></td>
+                        <td class="edge-top" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="4">4</td>
+                        <td class="edge-top edge-left" aria-label="casa vazia"></td>
+                        <td class="edge-top" aria-label="1">1</td>
+                        <td class="edge-top edge-right" aria-label="3">3</td>
+                        <td class="edge-top edge-left" aria-label="7">7</td>
+                        <td class="edge-top" aria-label="9">9</td>
+                        <td class="edge-top edge-right" aria-label="casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L2</th>
+                        <td class="edge-left" aria-label="casa vazia"></td>
+                        <td aria-label="7">7</td>
+                        <td class="edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-left" aria-label="6">6</td>
+                        <td aria-label="casa vazia"></td>
+                        <td class="edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-left" aria-label="casa vazia"></td>
+                        <td aria-label="casa vazia"></td>
+                        <td class="edge-right" aria-label="casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L3</th>
+                        <td class="edge-left edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom edge-right" aria-label="3">3</td>
+                        <td class="edge-left edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-left edge-bottom" aria-label="8">8</td>
+                        <td class="edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom edge-right" aria-label="casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L4</th>
+                        <td class="edge-top edge-left" aria-label="casa vazia"></td>
+                        <td class="edge-top" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-left" aria-label="casa vazia"></td>
+                        <td class="edge-top" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-left" aria-label="casa vazia"></td>
+                        <td class="edge-top" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L5</th>
+                        <td class="edge-left" aria-label="3">3</td>
+                        <td aria-label="casa vazia"></td>
+                        <td class="edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-left" aria-label="casa vazia"></td>
+                        <td aria-label="6">6</td>
+                        <td class="edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-left" aria-label="casa vazia"></td>
+                        <td aria-label="casa vazia"></td>
+                        <td class="edge-right" aria-label="1">1</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L6</th>
+                        <td class="edge-left edge-bottom" aria-label="4">4</td>
+                        <td class="edge-bottom" aria-label="5">5</td>
+                        <td class="edge-bottom edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-left edge-bottom" aria-label="3">3</td>
+                        <td class="edge-bottom" aria-label="9">9</td>
+                        <td class="edge-bottom edge-right" aria-label="7">7</td>
+                        <td class="edge-left edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom" aria-label="2">2</td>
+                        <td class="edge-bottom edge-right" aria-label="casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L7</th>
+                        <td class="edge-top edge-left" aria-label="casa vazia"></td>
+                        <td class="edge-top" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-left" aria-label="8">8</td>
+                        <td class="edge-top" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-left" aria-label="casa vazia"></td>
+                        <td class="edge-top" aria-label="casa vazia"></td>
+                        <td class="edge-top edge-right" aria-label="casa vazia"></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L8</th>
+                        <td class="edge-left" aria-label="casa vazia"></td>
+                        <td aria-label="casa vazia"></td>
+                        <td class="edge-right" aria-label="9">9</td>
+                        <td class="edge-left" aria-label="7">7</td>
+                        <td aria-label="2">2</td>
+                        <td class="edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-left" aria-label="4">4</td>
+                        <td aria-label="casa vazia"></td>
+                        <td class="edge-right" aria-label="5">5</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">L9</th>
+                        <td class="edge-left edge-bottom" aria-label="8">8</td>
+                        <td class="edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom edge-right" aria-label="casa vazia"></td>
+                        <td class="edge-left edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom" aria-label="casa vazia"></td>
+                        <td class="edge-bottom edge-right" aria-label="9">9</td>
+                        <td class="edge-left edge-bottom" aria-label="2">2</td>
+                        <td class="edge-bottom" aria-label="7">7</td>
+                        <td class="edge-bottom edge-right" aria-label="casa vazia"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </figure>
+        <p class="fragment lesson-note"><strong>Pista, se fizer falta.</strong> Vejam o que pode ficar em L6C7.</p>
+    </div>
+    <div class="slide-number">20</div>
+    <aside class="notes">
+        8 min de trabalho individual. L6C7=6, L6C9=8 e L6C3=1 são os primeiros preenchimentos possíveis neste percurso. Após os 16 preenchimentos iniciais, no bloco superior esquerdo o 1 só pode ficar em L3C1 ou L3C2. Pode ser riscado de L3C8. Discutir uma eliminação, mesmo se for preciso mostrar as primeiras jogadas a partir da folha de soluções.
+    </aside>
+</section>
+
+<section class="dark-slide">
+    <div class="top-label">PARA LEVAR CONSIGO</div>
+    <div class="slide-content">
+        <h2>Em que casas ainda pode entrar este número?</h2>
+        <p>Escolham uma jogada de hoje e expliquem ao vosso par a pista que a justificou.</p>
+        <p>Da próxima vez que ficarem presos num sudoku, escolham um número e procurem todos os seus lugares possíveis num bloco.</p>
+        <div class="lesson-links">
+            <a href="../../assets/aula08/fichas-aula08.pdf" target="_blank" rel="noopener">Ficha da aula</a>
+            <a href="../../assets/aula08/solucoes-aula08.pdf" target="_blank" rel="noopener">Soluções da aula</a>
+            <a href="../../assets/aula08/fichas-extra-aula08.pdf" target="_blank" rel="noopener">Ficha extra</a>
+            <a href="../../assets/aula08/solucoes-extra-aula08.pdf" target="_blank" rel="noopener">Soluções da ficha extra</a>
+        </div>
+    </div>
+    <div class="slide-number">21</div>
+    <aside class="notes">
+        3 min. Ouvir uma explicação. Indicar onde encontrar a ficha extra e as soluções. Os dois sudokus têm uma resolução passo a passo no fim do PDF da aula.
+    </aside>
+</section>
+
+</div>
+</div>
+
+<a class="pdf-export" href="?view=print" title="Abrir o modo de impressão para PDF">
+    Imprimir / PDF
+</a>
+
+
+<!-- ==========================================================
+     REVEAL.JS
+     ========================================================== -->
+
+<script>
+/* As grelhas acompanham a apresentação quando o HTML é aberto sozinho. */
+const puzzleImages = {
+    kakuro01: [
+        "iVBORw0KGgoAAAANSUhEUgAAAc4AAAHWCAYAAAD+Y2lGAAABY2lDQ1BrQ0dDb2xvclNwYWNlRGlzcGxheVAzAAAokX2QsUvD",
+        "UBDGv1aloHUQHRwcMolDlJIKuji0FURxCFXB6pS+pqmQxkeSIgU3/4GC/4EKzm4Whzo6OAiik+jm5KTgouV5L4mkInqP4358",
+        "77vjOCA5bnBu9wOoO75bXMorm6UtJfWMBL0gDObxnK6vSv6uP+P9PvTeTstZv///jcGK6TGqn5QZxl0fSKjE+p7PJe8Tj7m0",
+        "FHFLshXyieRyyOeBZ71YIL4mVljNqBC/EKvlHt3q4brdYNEOcvu06WysyTmUE1jEDjxw2DDQhAId2T/8s4G/gF1yN+FSn4Ua",
+        "fOrJkSInmMTLcMAwA5VYQ4ZSk3eO7ncX3U+NtYMnYKEjhLiItZUOcDZHJ2vH2tQ8MDIEXLW54RqB1EeZrFaB11NguASM3lDP",
+        "tlfNauH26Tww8CjE2ySQOgS6LSE+joToHlPzA3DpfAEDp2ITpJYOWwAAAARjSUNQDA0AAW4D4+8AAACWZVhJZk1NACoAAAAI",
+        "AAUBEgADAAAAAQABAAABGgAFAAAAAQAAAEoBGwAFAAAAAQAAAFIBKAADAAAAAQACAACHaQAEAAAAAQAAAFoAAAAAAAAAkAAA",
+        "AAEAAACQAAAAAQADkoYABwAAABIAAACEoAIABAAAAAEAAAHOoAMABAAAAAEAAAHWAAAAAEFTQ0lJAAAAU2NyZWVuc2hvdG2h",
+        "iqYAAAAJcEhZcwAAFiUAABYlAUlSJPAAAALXaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8eDp4bXBtZXRhIHhtbG5zOng9",
+        "ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJYTVAgQ29yZSA2LjAuMCI+CiAgIDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDov",
+        "L3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgICAgIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0",
+        "PSIiCiAgICAgICAgICAgIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIgogICAgICAgICAgICB4",
+        "bWxuczp0aWZmPSJodHRwOi8vbnMuYWRvYmUuY29tL3RpZmYvMS4wLyI+CiAgICAgICAgIDxleGlmOlBpeGVsWERpbWVuc2lv",
+        "bj40NjI8L2V4aWY6UGl4ZWxYRGltZW5zaW9uPgogICAgICAgICA8ZXhpZjpVc2VyQ29tbWVudD5TY3JlZW5zaG90PC9leGlm",
+        "OlVzZXJDb21tZW50PgogICAgICAgICA8ZXhpZjpQaXhlbFlEaW1lbnNpb24+NDcwPC9leGlmOlBpeGVsWURpbWVuc2lvbj4K",
+        "ICAgICAgICAgPHRpZmY6UmVzb2x1dGlvblVuaXQ+MjwvdGlmZjpSZXNvbHV0aW9uVW5pdD4KICAgICAgICAgPHRpZmY6WVJl",
+        "c29sdXRpb24+MTQ0PC90aWZmOllSZXNvbHV0aW9uPgogICAgICAgICA8dGlmZjpYUmVzb2x1dGlvbj4xNDQ8L3RpZmY6WFJl",
+        "c29sdXRpb24+CiAgICAgICAgIDx0aWZmOk9yaWVudGF0aW9uPjE8L3RpZmY6T3JpZW50YXRpb24+CiAgICAgIDwvcmRmOkRl",
+        "c2NyaXB0aW9uPgogICA8L3JkZjpSREY+CjwveDp4bXBtZXRhPgoApYxXAAA4oUlEQVR4Ae3dfYwdVfnA8bMU2IZEhAJRFyyE",
+        "X/qSGiRmt7ylfxAwgISCQEMgUCRW2oTwokkhEKTEikREDAEiRiUGg6gEQnRNQ9QgIDZGuhCJAq5YoKS7vFZktbLlZX+ci8/l",
+        "3rn33Dsvz5x7zsx3knJmzsycOfM5w5zz7Nw7d2h2dnbOMCGAAAIIIIBAKoHdUm3FRggggAACCCDQEKDj5EJAAAEEEEAggwAd",
+        "ZwYsNkUAAQQQQICOk2sAAQQQQACBDAJ0nBmw2BQBBBBAAAE6Tq4BBBBAAAEEMgjQcWbAYlMEEEAAAQR270UwPDzcazXrEEAA",
+        "AQQQqLTA++866Dg/Is4OEjIQQAABBBBwC9Bxum1YgwACCCCAQIcAHWcHCRkIIIAAAgi4BXo+4+y22+joqFm7dq2xKVM+gbGx",
+        "sY4dce0gKZyBc2HCVAXgnIqp8EY4FyZMVUA35+SOmSPOmZkZMzk52fhn55l0BHDVcexXCs79hHTW46zj2K8UnPsJlbM+c8c5",
+        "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",
+        "v/3tb4vStO1/0EEHtS1nXaiK89zcnLnpppvaTv+UU07p6CRvvfVW895777Vt52OhKs6VjTjlIqjaSEfOa9Aprn5aoCrOO3fu",
+        "NN/97nfNz372s9RwP/7xj439k25yss/uLrroIrNt27bGqiOPPNJ88YtfTG6Wabkqzo899ljjmaac/GWXXWZWr17dWLSDi9tv",
+        "v70xv2PHDvPss8+axYsXy6Ze0qo4V77jlKtBRjo88xQRnRRXHcd+pcTubCPNLJ2m9fjoRz/alcV2qNJp7rXXXuYb3/iG2X13",
+        "nVtZ7M73339/m9kZZ5zRXF61apVZtGiR2X///RsfENpvv/2a63zPxO6sc7X5Vs9xvKqMdHKceqm74Foqb7PwKjkvXLjQ3HDD",
+        "Deacc85pnl/aGdsB22d0Ml155ZXGfqJWa4rdufXDVIcddpjZY489zJNPPtn4dO3BBx9sxsbGjB1sDHqK3bk2HadcKLGPdOQ8",
+        "Qktx9dMisToPDQ0Z22HaT3OedNJJZv78+bnAbrvttuZ+tmP43Oc+11zWnInV+aWXXmoyvP322+bss89uRud2he007aePjz32",
+        "2OZ2g5yJ1bl2HWfsI51BXuS9jo1rLx29dbE6L1u2zNx7771mt93yfx7RRpuPPPJIE9N2CrZDLmOK0dl2lPbZpUz2+5vJyT5r",
+        "Xr9+vbn++uvNCSeckFztfTlGZ4uU/yr2Tqx7QBnp8GlbXHUF/JQW2/VrO7ginaZVveuuu5q4NnLyETXF5Pzmm282fWTGOq1Z",
+        "s8ace+65ktVIr7vuOtNt+7aNPC7E5GxZahdxyrUQ60hH6h9qiquflqmbs42kfvnLXzZx7QddhoeHm8tlzcTkbOuanK699lpz",
+        "/PHHN7KPPvpoc/HFFzfmbeRp39p03HHHJXcZyHJMzhaothGnXB2xjXSk3qGnuPppobo4//GPf2wDPfXUU9uWy16IwXnPPffs",
+        "+ODP8uXLmzT2azut0/PPP9+6GMR8DM4WqrYRp1wlsY10pN6hp7j6aaG6OG/evLkJOjo6ag455JDmso+ZWJztB7Ban23azlQm",
+        "++fyBQsWNJ+Dvv7667IqmDQW59pHnHLFxDLSkfrGkuLqp6Wq7Gxf0df6oSDbcQ5qCt05OaB4/PHHm1RvvfVWs9O0mfbrKaFO",
+        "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",
+        "Hx8309PTjXRqasqsXLnS2BtUDJPtMC+//HKzdevWjupeeuml5vzzz+/ILzOjKq7WaMeOHWb16tWpuTZs2GBOPfXU1NsX2bBK",
+        "zkUc2BeBEAUq23FWYeT+xBNPmAsvvNB53dxyyy1m3333bQwEnBspr6iCqzJJKcXhXAorhSKgIlC5Z5xJFRm52yjTzkvkKVFo",
+        "cvtQlufm5sxNN93UVp1TTjmlo5O89dZbzXvvvde2nY+FWF2L2Hz84x8vsnuufevonAuKnRDwKFDZiFMMYx25P/bYY41nmnIe",
+        "l112WfPPigcddJC5/fbbG6vsnxufffZZs3jxYtnUSxqrayvO/vvvbx544AFjBynJ6eWXXzYXXHBBM3vdunXmiCOOaC77mqmC",
+        "sy8rjoOAL4HKd5wCKSP3WJ553n///VL1RnrGGWc0l1etWmUWLVpk7I3ffkBov/32a67zPROba6uP/d1Ja5icbEf69a9/vZm9",
+        "fPly86Uvfam5PIiZmJ0H4cUxEShToDYdZ2wj9+3btzfb/bDDDjN77LGHefLJJxufrj344IPN2NiY2WuvvZrbDGomNtc0TvbP",
+        "+Js3b25uetVVV5nkjzs3V3qaqaKzJzoOg4C6QG06TpGLZeT+0ksvSZXN22+/bc4++2yzbdu2Zp7tNDdu3GiOPfbYZt4gZ2Jx",
+        "7Wf01ltvmW9/+9vNzdasWWMWLlzYXB70TFWcB+3I8REoIlC7jjOGkbvtKO2zS5ns9zeT086dO8369evN9ddfb0444YTkau/L",
+        "MbimQdm0aZOxtjJ9/vOfl9kg0qo4B4FJJRDIKVD5T9W6XGTkHuKnbd98882OatsI00Y/5557btu66667znTbvm0jjwshu/Zj",
+        "sC+auPPOO5ubrVixovFJ7GZGQDMxOwfESFUQyCVQu4hTlEIeudu6Jadrr73WHH/88Y3so48+2lx88cWNeRsdbdmyxRx33HHJ",
+        "XQayHLJrP5A//OEPpvXZ8plnntlvl4Gtj9l5YGgcGAElgdpGnOIX4sh9zz337Pjgj/1kp0xHHnmkzDbS559/vm05hIUQXfu5",
+        "PPzww81NFixYYI455pjmcqgzMTqHakm9EEgrUNuIU4BCHbnbD6S0Ptu0nalM9hOe9sYuz0Fff/11WRVMGqqrC8i+ROI3v/lN",
+        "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",
+        "NKtWrerIJwMBBBBAIH4Bbx1nDJHnT3/602an2a9pL730UvPnP/+562bf/OY3zXvvvWfOOuusruvJRAABBBCIV6D0Z5xJGok8",
+        "Q/o9z3/961/mW9/6lrnpppuS1e26/MQTT7R1moceeqg588wzzV577dXc/oc//KF5++23m8vMIIAAAghUQ8BbxClcoUWe99xz",
+        "j7ntttvMzp07pYp907vuuqttm+9973tmwYIF5lOf+pTZuHFjY92OHTsaf8Y98cQT27ZlAQEEEEAgbgHvEadwhRJ52kgzS6f5",
+        "7rvvmocfflhOw5x66qmNTtNmnHzyyc18O/P73/++bZkFBBBAAIH4BQbWcdrIc/HixWZ0dLTxz3ak9hOtExMTjX/2k6ozMzNe",
+        "he2zyRUrVvQ85htvvNG2/pBDDmku77777mbZsmXN5Zdffrk5zwwCCCCAQDUEBtZxCt+gI0/7XHLt2rXmgQceMJ/97GelWs70",
+        "9ddfb1u37777ti3bP9nK9Morr8gsKQIIIIBARQS8P+NMug36mefvfvc7M2/evGS1nMuvvfZa27rh4eG25fnz5zeXt2/fbux3",
+        "PYeGhpp5zCCAAAIIxC0w8IhT+AYVeWbpNG1dk89D7Z9nW6fddmsn3bVrV+tq5hFAAAEEIhdov+sP8GQGHXmmPfW99967bdN3",
+        "3nmnbTn5FZRkRNq2MQsIIIAAAtEJtIdHAVR/UJFn2lNvfYZp95mdnW3b9a233mou21fwMSGAAAIIVEsgmIhTWEOPPJMfBnr1",
+        "1Vel6o3UPteUyQ4CmBBAAAEEqiUQXMQpvKFGnvvss49UsZH+5S9/aS7b55/btm1rLtv38jIhgAACCFRLINiOM8Tvedqmtx8m",
+        "Ou2005pXwSOPPGL+9re/NZZ/8pOfNPPtzEknndS2zAICCCCAQPwCwf2pNkkqkWdIv6piX97+i1/8olnVc889t/GTYq3Rpv15",
+        "MftyByYEEEAAgWoJBN9xhvjMc8mSJY2Xut93333Nq6G107SZF110UXMdMwgggAAC1REI9k+1SWKJPMv+VZXW72H2+o7nVVdd",
+        "Za644oq2X0SxdbafpL3zzjvNMccckzwFlhFAAAEEKiAw9P7XKeZc55H8DuKWLVtcm3rLt++wtT+Abd9pa99tKx2q/bOonbcR",
+        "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",
+        "QwaFVDvlfQAAAABJRU5ErkJggg==",
+    ].join(""),
+    kakuro02: [
+        "iVBORw0KGgoAAAANSUhEUgAAAc4AAAHWCAYAAAD+Y2lGAAABY2lDQ1BrQ0dDb2xvclNwYWNlRGlzcGxheVAzAAAokX2QsUvD",
+        "UBDGv1aloHUQHRwcMolDlJIKuji0FURxCFXB6pS+pqmQxkeSIgU3/4GC/4EKzm4Whzo6OAiik+jm5KTgouV5L4mkInqP4358",
+        "77vjOCA5bnBu9wOoO75bXMorm6UtJfWMBL0gDObxnK6vSv6uP+P9PvTeTstZv///jcGK6TGqn5QZxl0fSKjE+p7PJe8Tj7m0",
+        "FHFLshXyieRyyOeBZ71YIL4mVljNqBC/EKvlHt3q4brdYNEOcvu06WysyTmUE1jEDjxw2DDQhAId2T/8s4G/gF1yN+FSn4Ua",
+        "fOrJkSInmMTLcMAwA5VYQ4ZSk3eO7ncX3U+NtYMnYKEjhLiItZUOcDZHJ2vH2tQ8MDIEXLW54RqB1EeZrFaB11NguASM3lDP",
+        "tlfNauH26Tww8CjE2ySQOgS6LSE+joToHlPzA3DpfAEDp2ITpJYOWwAAAARjSUNQDA0AAW4D4+8AAACWZVhJZk1NACoAAAAI",
+        "AAUBEgADAAAAAQABAAABGgAFAAAAAQAAAEoBGwAFAAAAAQAAAFIBKAADAAAAAQACAACHaQAEAAAAAQAAAFoAAAAAAAAAkAAA",
+        "AAEAAACQAAAAAQADkoYABwAAABIAAACEoAIABAAAAAEAAAHOoAMABAAAAAEAAAHWAAAAAEFTQ0lJAAAAU2NyZWVuc2hvdG2h",
+        "iqYAAAAJcEhZcwAAFiUAABYlAUlSJPAAAALXaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8eDp4bXBtZXRhIHhtbG5zOng9",
+        "ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJYTVAgQ29yZSA2LjAuMCI+CiAgIDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDov",
+        "L3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgICAgIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0",
+        "PSIiCiAgICAgICAgICAgIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIgogICAgICAgICAgICB4",
+        "bWxuczp0aWZmPSJodHRwOi8vbnMuYWRvYmUuY29tL3RpZmYvMS4wLyI+CiAgICAgICAgIDxleGlmOlBpeGVsWERpbWVuc2lv",
+        "bj40NjI8L2V4aWY6UGl4ZWxYRGltZW5zaW9uPgogICAgICAgICA8ZXhpZjpVc2VyQ29tbWVudD5TY3JlZW5zaG90PC9leGlm",
+        "OlVzZXJDb21tZW50PgogICAgICAgICA8ZXhpZjpQaXhlbFlEaW1lbnNpb24+NDcwPC9leGlmOlBpeGVsWURpbWVuc2lvbj4K",
+        "ICAgICAgICAgPHRpZmY6UmVzb2x1dGlvblVuaXQ+MjwvdGlmZjpSZXNvbHV0aW9uVW5pdD4KICAgICAgICAgPHRpZmY6WVJl",
+        "c29sdXRpb24+MTQ0PC90aWZmOllSZXNvbHV0aW9uPgogICAgICAgICA8dGlmZjpYUmVzb2x1dGlvbj4xNDQ8L3RpZmY6WFJl",
+        "c29sdXRpb24+CiAgICAgICAgIDx0aWZmOk9yaWVudGF0aW9uPjE8L3RpZmY6T3JpZW50YXRpb24+CiAgICAgIDwvcmRmOkRl",
+        "c2NyaXB0aW9uPgogICA8L3JkZjpSREY+CjwveDp4bXBtZXRhPgoApYxXAABAAElEQVR4Ae3dD7AdVX3A8fMI+UPUgpCAfeFv",
+        "+NPC1LGaIKgxqGCkgUjBCdppoHSmJGjRKoyasUWYUTCiRkewgEpbQKPyp5E+BilloBSKTc2TURwMgULGkrwQaRQiaV4FU34r",
+        "v8u9e++59+7e3+6es/e7M+Hsnt099+xnl3PO7+3evSOTk5O7HRMCCCCAAAII9CWwR19bsRECCCCAAAIIJAJ0nFwICCCAAAII",
+        "ZBCg48yAxaYIIIAAAgjQcXINIIAAAgggkEGAjjMDFpsigAACCCBAx8k1gAACCCCAQAYBOs4MWGyKAAIIIIDAnt0Ipk+f3m01",
+        "6xBAAAEEEKi1wIvvOmg7PiLONhIyEEAAAQQQ8AvQcfptWIMAAggggECbAB1nGwkZCCCAAAII+AW63uPstNu8efPc8uXLnaRM",
+        "+QTmz5/ftiOubSQDZ+A8MGFfBeDcF9PAG+E8MGFfBXRyTu+YOeLcsWOH27hxY/JP5plsBHC1cexVCs69hGzW42zj2KsUnHsJ",
+        "FbM+c8c5MTHhxsbGkn8yz2QjgKuNY69ScO4lZLMeZxvHXqXg3EuomPWZ/lQrf06UEY6crPHxcTc6OprU6nd/93fdq171qmJq",
+        "OASl4lrOScYZ53IEyvkUrudynDt9SqaIU+5tLlmyxElHyUinE2e+PFzzuWXdC+esYvm2xzmfW9a9cM4qZrd95ohTIsstW7Yk",
+        "ESeRp82JkJEjrjaW3UrBuZuO3Tqc7Sy7lYRzN51i12WKOKUqEm1K1EnkaXticLX19JWGs0/GNh9nW09faTj7ZIrNzxRxSlUk",
+        "MtL7mUSedicHVzvLbiXh3E3Hbh3OdpbdSsK5m05x6zJHnFoVRjoqYZviauvpKw1nn4xtPs62nr7ScPbJFJOfOeLUajDSUQnb",
+        "FFdbT19pOPtkbPNxtvX0lYazT6aY/NwRp1aHkY5K2Ka42nr6SsPZJ2Obj7Otp680nH0ytvm5I06tBiMdlbBNcbX19JWGs0/G",
+        "Nh9nW09faTj7ZGzzB444tTqMdFTCNsXV1tNXGs4+Gdt8nG09faXh7JOxyR844tRqMNJRCdsUV1tPX2k4+2Rs83G29fSVhrNP",
+        "xibfLOLU6jDSUQnbFFdbT19pOPtkbPNxtvX0lYazT2awfLOIU6vBSEclbFNcbT19peHsk7HNx9nW01cazj6ZwfLNI06tDiMd",
+        "lbBNcbX19JWGs0/GNh9nW09faTj7ZPLlm0ecWg1GOiphm+Jq6+krDWefjG0+zraevtJw9snkyy8s4tTqMNJRCdsUV1tPX2k4",
+        "+2Rs83G29fSVhrNPJlt+YRGnVoORjkrYprjaevpKw9knY5uPs62nrzScfTLZ8guPOLU6jHRUwjbF1dbTVxrOPhnbfJxtPX2l",
+        "4eyT6S+/8IhTq8FIRyVsU1xtPX2l4eyTsc3H2dbTVxrOPpn+8kuLOLU6jHRUwjbF1dbTVxrOPhnbfJxtPX2l4eyT6Z5fWsSp",
+        "1WCkoxK2Ka62nr7ScPbJ2ObjbOvpKw1nn0z3/NIjTq0OIx2VsE1xtfX0lYazT8Y2H2dbT19pOPtkOueXHnFqNRjpqIRtiqut",
+        "p680nH0ytvk423r6SsPZJ9M5v7KIU6vDSEclbFNcbT19peHsk7HNx9nW01cazj6Z1vzKIk6tBiMdlbBNcbX19JWGs0/GNh9n",
+        "W09faTj7ZFrzK484tTqMdFTCNsXV1tNXGs4+Gdt8nG09faXh7JP5bX7lEadWj5GOStimuNp6+krD2Sdjm4+zraevNJx9Mr/N",
+        "Dybi1Goy0lEJ2xRXW09faTj7ZGzzcbb19JWGc2eZYCJOrR4jHZWwTXG19fSVhrNPxjYfZ1tPX2k4d5YJLuLUajLSUQnbFFdb",
+        "T19pOPtkbPNxtvX0lYZzq0xwEadWj5GOStimuNp6+krD2Sdjm4+zraevNJxbZYKNOLWajHRUwjbF1dbTVxrOPhnbfJxtPX2l",
+        "4fxbmWAjTj1xjHRUwjbF1dbTVxrOPhnbfJxtPX2l4fxbmeAjTj2BjHRUwjbF1dbTVxrOPhnbfJxtPX2lDbtz8BGnnjhGOiph",
+        "m+Jq6+krDWefjG0+zraevtKG3TmaiFNP4LCPdNTBOsXVWrRzeTh3drHOxdlatHN5w+ocTcSpp23YRzrqYJ3iai3auTycO7tY",
+        "5+JsLdq5vGF1ji7i1NM3rCMdPf6iUlyLkm0tF+dWj6KWcC5KtrXcYXOOLuLU0zWsIx09/qJSXIuSbS0X51aPopZwLkq2tdxh",
+        "c4424tTTNmwjHT3uolNcixb+bfk441yOQDmfMizXc7QRp14GwzbS0eMuOsW1aOHflo8zzuUIlPMpw3I9Rx9x6uUwLCMdPd6y",
+        "UlzLkcYZ53IEyvmUul/P0UecehkMy0hHj7esFNdypHHGuRyBcj6l7tdzbSJOvRzqPtLR4yw7xbUccZxxLkegnE+p6/Vcm4hT",
+        "L4M6j3QefPBBt379+uRQX/e617k3vvGNetgd06zbdyzkpcw6u+pxb9y40W3atMlt2bLF7bPPPu7ggw92xxxzjJsxY4Zu0jX9",
+        "5S9/6W666aZkm5GREffnf/7nbsqUKV33Sa+su/Pu3bsT3w0bNrgnn3zSzZkzxx1xxBHu0EMPTVO0LD/77LNO9pHzM336dHfU",
+        "UUe5I4880u25Z74mrO7OLXgVLtTVOd9VV+GJ6PejdaQzOjrqxsbG3MTERJJKo7hkyRInJzSm6f/+7//cX//1X7tt27Yl1V62",
+        "bFnXjjPr9v1a1M1VjvuJJ55wn//85926devaGPbff3/38Y9/3J1wwglt69IZn/3sZ92//Mu/NLL/9E//1O21116N5SwzdXR+",
+        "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",
+        "yJfvz0pDW8YUsnMZx1/WZ4TuTMeZuhJ0pMM9zxTMgIuhuja/Ck4PUe5Ndprke4fz5s1Lfmqs03p5/3Fzx/kXf/EXuX8dpVP5",
+        "/eSF6CxPh59++unu2muvTQ5BOlC5tyk/Kdb8/lpZKa/S07cJHXjggcmv0tx7773JfvJncXm6ufn7nbJCvutc9hSic9kGZXxe",
+        "qM50nKmzH/pIJ1XdaBZDdJUGWL+LGQ1kj4qG6CxVPvfcc5OHfpq9052m/IlcfommeZJX9cnPkGm0mu40JdpsfttQ875Fzofq",
+        "XOQxV1F2qM7c4/RcDTrSCfWeZ5bveMohZt3ewzJwdkiuWV9YIN+V7TaljXtt362sQdeF5CzHIj84feWVV7rzzz+/46HJk8ff",
+        "+MY3Wh4akg3lx6rlx8El0k9P73vf+5IfQki7p7crcjk05yKPtcqyQ3Mm4vRcDSGOdNavX++pbefsrNt3LsU2NyRX+fOh/LOa",
+        "5M+IzS9KsCo3TzkhOWv95X7vOeec484666zkl2bkCVu5/ymNYrfOT7aRP5PLU7nygJA8kStfZ0m/BEE/p8w0ROcyj7+szwrN",
+        "mY6zx5nXkQ73PHtAZVyNa0awnJuH6CwdntzflH9ZJnnA6A/+4A+y7FLatiE6l3bwJX5QKM50nD1OemgjnR7VjWY1ruWcKpxx",
+        "LkegnE8J5XrmHmef51tHOqHe8+zzMILbDNdyTgnOOJcjUM6nVH09E3H2eZ5DGen0Wd1oNsO1nFOFM87lCJTzKVVfz0ScGc9z",
+        "1SOdjNWNZnNcyzlVOONcjkA5n1LV9UzEmfH8Vj3SyVjdaDbHtZxThTPO5QiU8ylVXc9EnDnPb1UjnZzVjWY3XMs5VTjjXI5A",
+        "OZ9S9vVMxJnzvFY10slZ3Wh2w7WcU4UzzuUIlPMpZV/PRJwDnteyRzoDVjea3XEt51ThjHM5AuV8SlnXMxHngOez7JHOgNWN",
+        "ZndcyzlVOONcjkA5n1LW9UzEaXQ+yxrpGFU3mmJwLedU4YxzOQLlfErR1zMRp9F5LGukY1TdaIrBtZxThTPO5QiU8ylFX89E",
+        "nMbnseiRjnF1oykO13JOFc44lyNQzqcUdT0TcRqfv14jnR07dhh/4nAU18tVFOR/EtmOKb8AzvntsuyJcxat/NsW5UzHmf+c",
+        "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",
+        "YII=",
+    ].join(""),
+};
+
+document.querySelectorAll("img[data-puzzle]").forEach((image) => {
+    image.src = `data:image/png;base64,${puzzleImages[image.dataset.puzzle]}`;
+});
+</script>
+
+<script
+    src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js">
+</script>
+
+
+<script>
+
+Reveal.initialize({
+
+    /* ========================================================
+       FORMATO OFICIAL
+       4:3
+       ======================================================== */
+
+    width: 1024,
+    height: 768,
+
+    margin: 0,
+
+    minScale: 0.1,
+    maxScale: 4,
+
+
+    /* ========================================================
+       NAVEGAÇÃO
+       ======================================================== */
+
+    controls: true,
+
+    progress: true,
+
+    center: false,
+
+    hash: true,
+
+    keyboard: true,
+
+    touch: true,
+
+
+    /* ========================================================
+       TRANSIÇÕES
+       ======================================================== */
+
+    transition: "slide",
+
+    transitionSpeed: "default",
+
+    backgroundTransition: "fade",
+
+
+    /* ========================================================
+       PDF
+       ======================================================== */
+
+    pdfSeparateFragments: false,
+
+    pdfMaxPagesPerSlide: 1,
+
+
+    /* ========================================================
+       NÚMERO DO SLIDE
+       ======================================================== */
+
+    /*
+       Mantemos false.
+
+       Os números são colocados manualmente
+       em cada slide para termos controlo total
+       sobre posição, cor e formato.
+    */
+
+    slideNumber: false
+
+});
+
+</script>
+
+</body>
+</html>
